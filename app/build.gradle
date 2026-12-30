@@ -1,0 +1,106 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+
+android {
+    namespace "dev.luminaqs"
+    compileSdkVersion 37
+
+    defaultConfig {
+        applicationId 'dev.luminaqs'
+        minSdkVersion 33
+        //noinspection ExpiringTargetSdkVersion,ExpiredTargetSdkVersion
+        targetSdkVersion 34
+        versionCode 100
+        versionName "1.0.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('release.jks')
+            storePassword 'glassqs'
+            keyAlias 'glassqs'
+            keyPassword 'glassqs'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            signingConfig signingConfigs.release
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lintOptions {
+        abortOnError false
+    }
+
+    buildFeatures {
+        compose = true
+        buildConfig = false
+    }
+
+    packaging {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+            excludes += 'META-INF/kotlinx_coroutines_core.version'
+        }
+    }
+}
+
+def sdkRoot = System.getenv('ANDROID_HOME') ?: System.getenv('ANDROID_SDK_ROOT') ?: "${System.getProperty('user.home')}/android-sdk"
+def androidJar = file("${sdkRoot}/platforms/android-36/android.jar").exists()
+        ? file("${sdkRoot}/platforms/android-36/android.jar")
+        : file("${sdkRoot}/platforms/android-37.0/android.jar")
+
+def compileSamplingStub = tasks.register('compileSamplingStub', JavaCompile) {
+    source file('src/stubs/android/view/CompositionSamplingListener.java')
+    classpath = files(androidJar)
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+    destinationDirectory.set(layout.buildDirectory.dir('generated/stubs/composition-sampling/classes'))
+    options.encoding = 'UTF-8'
+}
+def samplingStubJar = tasks.register('samplingStubJar', Jar) {
+    from(compileSamplingStub.flatMap { it.destinationDirectory })
+    destinationDirectory.set(layout.buildDirectory.dir('generated/stubs/composition-sampling'))
+    archiveFileName.set('composition-sampling-stubs.jar')
+}
+
+def xposedMetadataJar = tasks.register('xposedMetadataJar', Jar) {
+    from('src/main') {
+        include 'META-INF/xposed/**'
+    }
+    destinationDirectory.set(layout.buildDirectory.dir('generated/xposed-metadata'))
+    archiveFileName.set('xposed-metadata.jar')
+}
+
+dependencies {
+    compileOnly 'io.github.libxposed:api:102.0.0'
+    implementation 'io.github.libxposed:service:102.0.0'
+    compileOnly files(samplingStubJar.flatMap { it.archiveFile }).builtBy(samplingStubJar)
+    implementation files(xposedMetadataJar.flatMap { it.archiveFile }).builtBy(xposedMetadataJar)
+
+    implementation platform('androidx.compose:compose-bom:2025.04.01')
+    implementation 'androidx.activity:activity-compose:1.10.1'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.ui:ui-graphics'
+    implementation 'androidx.compose.material:material-icons-extended'
+    implementation 'androidx.core:core-ktx:1.15.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.7'
+    implementation 'io.github.kyant0:backdrop:2.0.1'
+    implementation 'io.github.kyant0:shapes:1.2.1'
+
+    testImplementation 'junit:junit:4.13.2'
+}

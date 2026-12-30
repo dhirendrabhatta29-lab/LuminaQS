@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Back translucent glass pill -->
+    <path
+        android:pathData="M30,27C30,23.69 32.69,21 36,21H60C63.31,21 66,23.69 66,27V39C66,42.31 63.31,45 60,45H36C32.69,45 30,42.31 30,39V27Z"
+        android:strokeWidth="1.2"
+        android:strokeColor="#66FFFFFF">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="30"
+                android:startY="21"
+                android:endX="66"
+                android:endY="45">
+                <item android:offset="0.0" android:color="#4D7DD3FC" />
+                <item android:offset="1.0" android:color="#2638BDF8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Main optical glass prism tile (center) -->
+    <path
+        android:pathData="M28,42C28,36.48 32.48,32 38,32H70C75.52,32 80,36.48 80,42V70C80,75.52 75.52,80 70,80H38C32.48,80 28,75.52 28,70V42Z"
+        android:strokeWidth="1.8">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="28"
+                android:startY="32"
+                android:endX="80"
+                android:endY="80">
+                <item android:offset="0.0" android:color="#52FFFFFF" />
+                <item android:offset="0.45" android:color="#2893C5FD" />
+                <item android:offset="1.0" android:color="#3D6366F1" />
+            </gradient>
+        </aapt:attr>
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="28"
+                android:startY="32"
+                android:endX="80"
+                android:endY="80">
+                <item android:offset="0.0" android:color="#F2FFFFFF" />
+                <item android:offset="0.5" android:color="#66BAE6FD" />
+                <item android:offset="1.0" android:color="#B3C4B5FD" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Specular top-left inner rim -->
+    <path
+        android:pathData="M36,34.5H68C73.25,34.5 77.5,38.75 77.5,44"
+        android:fillColor="#00000000"
+        android:strokeWidth="1.0"
+        android:strokeColor="#80FFFFFF"
+        android:strokeLineCap="round" />
+
+    <!-- Quick Settings refractive toggle pill inside prism -->
+    <path
+        android:pathData="M38,44C38,41.79 39.79,40 42,40H66C68.21,40 70,41.79 70,44C70,46.21 68.21,48 66,48H42C39.79,48 38,46.21 38,44Z"
+        android:fillColor="#40FFFFFF" />
+
+    <!-- Active toggle orb -->
+    <path
+        android:pathData="M62,44m-5.5,0a5.5,5.5 0,1 1,11 0a5.5,5.5 0,1 1,-11 0"
+        android:fillColor="#FFFFFFFF" />
+
+    <!-- Lumina four-point light refraction spark -->
+    <path
+        android:pathData="M54,53L56.4,60.6L64,63L56.4,65.4L54,73L51.6,65.4L44,63L51.6,60.6Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="44"
+                android:startY="53"
+                android:endX="64"
+                android:endY="73">
+                <item android:offset="0.0" android:color="#FFFFFFFF" />
+                <item android:offset="1.0" android:color="#FFBAE6FD" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>
